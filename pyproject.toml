@@ -4,10 +4,14 @@ version = "0.1.0"
 description = "Predicting the country and GPS coordinates of street-level images (OpenStreetView-5M)."
 requires-python = ">=3.12,<3.13"
 dependencies = [
+    "huggingface-hub>=2.5.0",
+    "numpy>=2.5.5",
     "pandas>=3.1.2",
     "pyarrow>=26.0.1",
     "remotezip>=0.12.6",
     "requests>=2.34.2",
+    "scikit-learn>=1.9.1",
+    "splitkit==0.1.0",
     "tqdm>=4.70.1",
 ]
 
