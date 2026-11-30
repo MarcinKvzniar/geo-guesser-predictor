@@ -1,0 +1,10 @@
+[project]
+name = "geo-guesser-predictor"
+version = "0.1.0"
+description = "Predicting the country and GPS coordinates of street-level images (OpenStreetView-5M)."
+requires-python = ">=3.12,<3.13"
+dependencies = []
+
+[build-system]
+requires = ["uv_build>=0.10,<0.11"]
+build-backend = "uv_build"
