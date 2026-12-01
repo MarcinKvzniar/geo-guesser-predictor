@@ -1,4 +1,4 @@
-"""Split the data into train, val and test, and save the chosen images to configs/subset.parquet."""
+"""Split the data into cv, tune_train and tune_val, and save it to configs/subset.parquet."""
 
 from pathlib import Path
 
@@ -16,8 +16,8 @@ COLUMNS = ["id", "latitude", "longitude", "country", "creator_id", "split", "uni
 
 COUNTRIES = ["DE", "FR", "GB", "SE", "IT", "PL", "ES", "RO", "PT", "FI", "GR", "IE", "NO", "BY"]
 SEED = 0
-TRAIN_SIZE, TRAIN_CAP = 10_000, 2_000  # images per country, images per contributor in a country
-HELD_OUT_SIZE, HELD_OUT_CAP = 1_000, 200  # the same for val and for test
+CV_SIZE, CV_CAP = 10_000, 2_000  # images per country, images per contributor in a country
+TUNE_SIZE, TUNE_CAP = 1_000, 200  # the same for tune_train and for tune_val
 MIN_DISTANCE_KM = 1.0
 EARTH_RADIUS_KM = 6371.0088
 
@@ -45,12 +45,12 @@ def read_metadata(filename):
 
 
 def select_subset(metadata):
-    """Return the images of the subset, with a `split` column of train, val or test."""
+    """Return the images of the subset, with a `split` column of cv, tune_train or tune_val."""
     mask = metadata["country"].isin(COUNTRIES) & (metadata["creator_id"] != "")
     pool = metadata[mask].sort_values("id").reset_index(drop=True)
     result = splitkit.split(
         pool,
-        {"train": 0.70, "val": 0.15, "test": 0.15},
+        {"cv": 0.70, "tune_val": 0.15, "tune_train": 0.15},
         group_col="creator_id",
         label_col="country",
         strategy="annealing",
@@ -61,11 +61,13 @@ def select_subset(metadata):
     splits = dict(tuple(pool.groupby("split")))
 
     rng = np.random.default_rng(SEED)
-    test = sample_per_country(splits["test"], HELD_OUT_SIZE, HELD_OUT_CAP, rng)
-    val = sample_per_country(far_from(splits["val"], test), HELD_OUT_SIZE, HELD_OUT_CAP, rng)
-    held_out = pd.concat([val, test])
-    train = sample_per_country(far_from(splits["train"], held_out), TRAIN_SIZE, TRAIN_CAP, rng)
-    return pd.concat([train, held_out], ignore_index=True)
+    tune_train = sample_per_country(splits["tune_train"], TUNE_SIZE, TUNE_CAP, rng)
+    tune_val = sample_per_country(
+        far_from(splits["tune_val"], tune_train), TUNE_SIZE, TUNE_CAP, rng
+    )
+    tune = pd.concat([tune_val, tune_train])
+    cv = sample_per_country(far_from(splits["cv"], tune), CV_SIZE, CV_CAP, rng)
+    return pd.concat([cv, tune], ignore_index=True)
 
 
 def sample_per_country(images, size, cap, rng):
