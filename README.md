@@ -9,7 +9,8 @@ Predicting the region and GPS coordinates of street-level images, using a Europe
 Requires [uv](https://docs.astral.sh/uv/).
 
 ```bash
-uv sync
+uv sync --extra cpu    # CPU only
+uv sync --extra gpu    # CUDA 13.0
 ```
 
 ## Data

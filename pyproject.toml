@@ -7,6 +7,7 @@ dependencies = [
     "huggingface-hub>=2.5.0",
     "numpy>=2.5.5",
     "pandas>=3.1.2",
+    "pillow>=13.0.0",
     "pyarrow>=26.0.1",
     "remotezip>=0.12.6",
     "requests>=2.34.2",
@@ -15,6 +16,41 @@ dependencies = [
     "tqdm>=4.70.1",
 ]
 
+[project.optional-dependencies]
+cpu = [
+    "timm>=1.0.31",
+    "torch==2.14.1",
+    "torchvision==0.29.1",
+]
+gpu = [
+    "timm>=1.0.31",
+    "torch==2.14.1",
+    "torchvision==0.29.1",
+]
+
 [build-system]
 requires = ["uv_build>=0.10,<0.11"]
 build-backend = "uv_build"
+
+[tool.uv]
+conflicts = [[{ extra = "cpu" }, { extra = "gpu" }]]
+
+[tool.uv.sources]
+torch = [
+    { index = "pytorch-cpu", extra = "cpu" },
+    { index = "pytorch-cu130", extra = "gpu" },
+]
+torchvision = [
+    { index = "pytorch-cpu", extra = "cpu" },
+    { index = "pytorch-cu130", extra = "gpu" },
+]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[[tool.uv.index]]
+name = "pytorch-cu130"
+url = "https://download.pytorch.org/whl/cu130"
+explicit = true
