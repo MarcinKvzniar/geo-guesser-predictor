@@ -8,10 +8,12 @@ cv     the 10 runs of 5x2 cross-validation, finished runs are skipped
 
 import argparse
 import json
+import subprocess
 import time
 from pathlib import Path
 
 import pandas as pd
+import timm
 import torch
 import yaml
 from timm.data import resolve_model_data_config
@@ -127,6 +129,9 @@ def run(config, train, evaluation, run_dir, args):
     metrics["train_images"] = len(train)
     metrics["eval_images"] = len(evaluation)
     metrics["grad_checkpointing"] = args.grad_checkpointing
+    metrics["git_commit"] = git_commit()
+    metrics["torch"] = torch.__version__
+    metrics["timm"] = timm.__version__
     metrics["gpu"] = None
     metrics["peak_gpu_memory_gb"] = None
     if device.type == "cuda":
@@ -167,6 +172,22 @@ def make_loaders(config, model, train, evaluation, workers):
     )
     eval_loader = DataLoader(eval_set, config["batch_size"], num_workers=workers)
     return train_loader, eval_loader
+
+
+def git_commit():
+    """Return the current commit hash, with "-dirty" if tracked files have uncommitted changes."""
+    commit = subprocess.run(
+        ["git", "rev-parse", "HEAD"], capture_output=True, text=True, check=False
+    ).stdout.strip()
+    changes = subprocess.run(
+        ["git", "status", "--porcelain", "--untracked-files=no"],
+        capture_output=True,
+        text=True,
+        check=False,
+    ).stdout.strip()
+    if changes:
+        commit += "-dirty"
+    return commit
 
 
 if __name__ == "__main__":
