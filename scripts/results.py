@@ -24,12 +24,17 @@ def main():
     parser.add_argument("--outputs", type=Path, default=Path("outputs"))
     args = parser.parse_args()
 
+    # search proper folder
+    pattern = "*"
+    if args.name:
+        pattern = f"*{args.name}*"
+
     dev_rows = []
-    for path in sorted(args.outputs.glob(f"*{args.name}*/dev/metrics.json")):
+    for path in sorted(args.outputs.glob(f"{pattern}/dev/metrics.json")):
         experiment = path.parent.parent.name
         dev_rows.append(dev_row(experiment, json.loads(path.read_text())))
     cv_rows = []
-    for cv_dir in sorted(args.outputs.glob(f"*{args.name}*/cv")):
+    for cv_dir in sorted(args.outputs.glob(f"{pattern}/cv")):
         runs = [
             json.loads(p.read_text()) for p in sorted(cv_dir.glob("*/metrics.json"))
         ]
