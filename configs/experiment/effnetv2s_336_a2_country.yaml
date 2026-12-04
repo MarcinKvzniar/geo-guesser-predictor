@@ -1,0 +1,5 @@
+defaults:
+  model: effnetv2s
+  augmentation: a2
+task: country
+image_size: 336

@@ -1,0 +1,2 @@
+encoder: tf_efficientnetv2_s.in1k
+lr: 0.0001

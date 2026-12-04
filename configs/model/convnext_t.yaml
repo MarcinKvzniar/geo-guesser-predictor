@@ -1,0 +1,2 @@
+encoder: convnext_tiny.fb_in1k
+lr: 0.0001

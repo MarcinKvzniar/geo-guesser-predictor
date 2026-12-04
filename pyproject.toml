@@ -9,6 +9,7 @@ dependencies = [
     "pandas>=3.1.2",
     "pillow>=13.0.0",
     "pyarrow>=26.0.1",
+    "pyyaml>=6.0.4",
     "remotezip>=0.12.6",
     "requests>=2.34.2",
     "scikit-learn>=1.9.1",

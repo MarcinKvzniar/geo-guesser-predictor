@@ -4,10 +4,12 @@ import torch
 from PIL import Image
 from torch.utils.data import Dataset
 from torchvision import transforms
+from torchvision.transforms import functional
 
 from geo_guesser_predictor.data.subset import COUNTRIES
 
 IMAGE_DIR = Path("data/images")
+BICUBIC = transforms.InterpolationMode.BICUBIC
 
 
 class GeoDataset(Dataset):
@@ -32,16 +34,43 @@ class GeoDataset(Dataset):
         return tensor, self.labels[index], self.coordinates[index]
 
 
-def make_transform(image_size, mean, std):
-    """Resize the whole image to a square without cropping, then normalize it."""
+def make_transform(image_size, mean, std, augmentation=None):
+    """Squash the image to a square and normalize it, augmenting it if `augmentation` is given."""
+    size = (image_size, image_size)
+    if augmentation is None:
+        return transforms.Compose(
+            [
+                transforms.Resize(size, interpolation=BICUBIC, antialias=True),
+                transforms.ToTensor(),
+                transforms.Normalize(mean, std),
+            ]
+        )
+    jitter = augmentation["color_jitter"]
     return transforms.Compose(
         [
-            transforms.Resize(
-                (image_size, image_size),
-                interpolation=transforms.InterpolationMode.BICUBIC,
-                antialias=True,
+            AreaCrop(size, augmentation["crop_scale"]),
+            transforms.ColorJitter(
+                brightness=jitter, contrast=jitter, saturation=jitter
             ),
             transforms.ToTensor(),
             transforms.Normalize(mean, std),
+            transforms.RandomErasing(p=augmentation["random_erasing"]),
         ]
     )
+
+
+class AreaCrop:
+    def __init__(self, size, scale):
+        """Crop a random part of `scale` (low, high) of the area, keeping the aspect ratio."""
+        self.size = size
+        self.scale = list(scale)
+
+    def __call__(self, image):
+        """Crop the image and squash the crop to `size`, like the whole image at evaluation."""
+        aspect = image.width / image.height
+        top, left, height, width = transforms.RandomResizedCrop.get_params(
+            image, self.scale, [aspect, aspect]
+        )
+        return functional.resized_crop(
+            image, top, left, height, width, self.size, BICUBIC, antialias=True
+        )

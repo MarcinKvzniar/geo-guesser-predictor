@@ -1,0 +1,2 @@
+encoder: resnet50.a1_in1k
+lr: 0.0001

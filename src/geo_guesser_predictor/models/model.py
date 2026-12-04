@@ -14,12 +14,14 @@ class GeoModel(nn.Module):
         if task not in TASKS:
             raise ValueError(f"task must be one of {TASKS}, got {task!r}")
 
-        kwargs = {}
         if encoder_name.startswith(NEEDS_IMAGE_SIZE):
-            kwargs["img_size"] = image_size
-        self.encoder = timm.create_model(
-            encoder_name, pretrained=pretrained, num_classes=0, **kwargs
-        )
+            self.encoder = timm.create_model(
+                encoder_name, pretrained=pretrained, num_classes=0, img_size=image_size
+            )
+        else:
+            self.encoder = timm.create_model(
+                encoder_name, pretrained=pretrained, num_classes=0
+            )
         features = self.encoder.num_features
 
         self.country_head = None
@@ -34,7 +36,7 @@ class GeoModel(nn.Module):
 
     def set_coordinate_scale(self, coordinates):
         """Set the mean and std used to standardize (latitude, longitude) of training images."""
-        coordinates = torch.as_tensor(coordinates, dtype=torch.float32)
+        coordinates = torch.tensor(coordinates, dtype=torch.float32)
         self.coordinate_mean.copy_(coordinates.mean(dim=0))
         self.coordinate_std.copy_(coordinates.std(dim=0))
 

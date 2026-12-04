@@ -1,0 +1,4 @@
+# A0: none, only resize and normalize
+crop_scale: [1.0, 1.0]     # random crop, [low, high] fraction of the image area
+color_jitter: 0.0          # brightness, contrast and saturation
+random_erasing: 0.0        # probability

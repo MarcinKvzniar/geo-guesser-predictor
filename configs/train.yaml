@@ -1,0 +1,13 @@
+# Shared training recipe
+defaults:
+  model: effnetv2s
+  augmentation: a0
+
+task: country                # country, coordinates or both
+coordinate_loss_weight: 1.0  # lambda in L = L_cls + lambda * L_reg, used only when task is both
+image_size: 336
+batch_size: 24
+epochs: 10
+warmup_epochs: 1
+weight_decay: 0.05
+seed: 0

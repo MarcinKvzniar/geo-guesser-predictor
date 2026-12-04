@@ -1,0 +1,2 @@
+encoder: swin_tiny_patch4_window7_224.ms_in1k
+lr: 0.00005

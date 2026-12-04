@@ -12,11 +12,37 @@ REPO_ID = "osv5m/osv5m"
 REVISION = "cff33609b56b54d8743b7ee7a416eb8433e9a681"
 RAW_DIR = Path("data/raw")
 SUBSET_PATH = Path("configs/subset.parquet")
-COLUMNS = ["id", "latitude", "longitude", "country", "creator_id", "split", "unique_region"]
+COLUMNS = [
+    "id",
+    "latitude",
+    "longitude",
+    "country",
+    "creator_id",
+    "split",
+    "unique_region",
+]
 
-COUNTRIES = ["DE", "FR", "GB", "SE", "IT", "PL", "ES", "RO", "PT", "FI", "GR", "IE", "NO", "BY"]
+COUNTRIES = [
+    "DE",
+    "FR",
+    "GB",
+    "SE",
+    "IT",
+    "PL",
+    "ES",
+    "RO",
+    "PT",
+    "FI",
+    "GR",
+    "IE",
+    "NO",
+    "BY",
+]
 SEED = 0
-CV_SIZE, CV_CAP = 10_000, 2_000  # images per country, images per contributor in a country
+CV_SIZE, CV_CAP = (
+    10_000,
+    2_000,
+)  # images per country, images per contributor in a country
 TUNE_SIZE, TUNE_CAP = 1_000, 200  # the same for tune_train and for tune_val
 MIN_DISTANCE_KM = 1.0
 EARTH_RADIUS_KM = 6371.0088
@@ -38,7 +64,14 @@ def read_metadata(filename):
 
     return pd.read_csv(
         path,
-        usecols=["id", "latitude", "longitude", "country", "creator_id", "unique_region"],
+        usecols=[
+            "id",
+            "latitude",
+            "longitude",
+            "country",
+            "creator_id",
+            "unique_region",
+        ],
         dtype={"id": str, "country": str, "creator_id": str, "unique_region": str},
         keep_default_na=False,
     )

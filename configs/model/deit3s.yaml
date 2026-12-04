@@ -1,0 +1,2 @@
+encoder: deit3_small_patch16_224.fb_in1k
+lr: 0.00005

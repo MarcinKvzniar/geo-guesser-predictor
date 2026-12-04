@@ -1,0 +1,5 @@
+defaults:
+  model: deit3s
+  augmentation: a0
+task: country
+image_size: 336

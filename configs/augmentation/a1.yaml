@@ -1,0 +1,4 @@
+# A1: light
+crop_scale: [0.6, 1.0]
+color_jitter: 0.2
+random_erasing: 0.0

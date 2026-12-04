@@ -1,0 +1,4 @@
+# A2: strong
+crop_scale: [0.4, 1.0]
+color_jitter: 0.4
+random_erasing: 0.25
