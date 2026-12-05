@@ -114,10 +114,13 @@ def run(config, train, evaluation, run_dir, args):
 
         if args.protocol == "dev" or epoch == config["epochs"]:
             start = time.perf_counter()
-            probabilities, coordinates = predict(model, eval_loader, device)
+            probabilities, coordinates, val_loss = predict(
+                model, eval_loader, device, config["coordinate_loss_weight"]
+            )
             row["eval_images_per_second"] = round(
                 len(evaluation) / (time.perf_counter() - start), 1
             )
+            row["val_loss"] = val_loss
             predictions = make_predictions(
                 evaluation, train, probabilities, coordinates
             )
@@ -146,7 +149,8 @@ def run(config, train, evaluation, run_dir, args):
     predictions.to_parquet(run_dir / "predictions.parquet", index=False)
     (run_dir / "metrics.json").write_text(json.dumps(metrics, indent=2))
     if args.save_weights:
-        torch.save(model.state_dict(), run_dir / "model.pt")
+        checkpoint = {"config": config, "state_dict": model.state_dict()}
+        torch.save(checkpoint, run_dir / "model.pt")
     print(f"saved {run_dir}", flush=True)
 
 

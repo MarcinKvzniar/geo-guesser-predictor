@@ -97,7 +97,8 @@ uv run python scripts/results.py                                               #
 - `--grad-checkpointing` saves GPU memory at about 20-30% more training time, with the same
   results. Use it when a model does not fit, instead of a smaller batch.
 - `--workers` sets the number of image loading processes (default 8).
-- `--save-weights` also saves the trained model to `model.pt` (about 100 MB per run).
+- `--save-weights` also saves the trained model with its config to `model.pt` (about 100 MB per
+  run), for `scripts/predict.py`.
 
 Each run writes to `outputs/<experiment>/<protocol>/` (for `cv`, one folder per run, `r0f0` to
 `r4f1`):

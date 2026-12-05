@@ -73,15 +73,27 @@ def train_one_epoch(
 
 
 @torch.no_grad()
-def predict(model, loader, device):
-    """Return country probabilities and coordinates of every image, or None for a missing head."""
+def predict(model, loader, device, coordinate_loss_weight):
+    """Return country probabilities and coordinates of every image (None for a missing head) and the mean loss."""
     model.eval()
     probabilities = []
     coordinates = []
-    for images, _, _ in tqdm(loader, desc="eval", leave=False):
+    total_loss = 0.0
+    for images, labels, true_coordinates in tqdm(loader, desc="eval", leave=False):
         images = images.to(device, memory_format=torch.channels_last)
+        labels = labels.to(device)
+        true_coordinates = true_coordinates.to(device)
         with autocast(device):
             batch_logits, batch_coordinates = model(images)
+            loss = compute_loss(
+                model,
+                batch_logits,
+                batch_coordinates,
+                labels,
+                true_coordinates,
+                coordinate_loss_weight,
+            )
+        total_loss += loss.item() * len(labels)
         if batch_logits is not None:
             probabilities.append(batch_logits.float().softmax(dim=1).cpu().numpy())
         if batch_coordinates is not None:
@@ -89,7 +101,8 @@ def predict(model, loader, device):
 
     probabilities = np.concatenate(probabilities) if probabilities else None
     coordinates = np.concatenate(coordinates) if coordinates else None
-    return probabilities, coordinates
+    loss = round(total_loss / len(loader.dataset), 4)
+    return probabilities, coordinates, loss
 
 
 def autocast(device):
