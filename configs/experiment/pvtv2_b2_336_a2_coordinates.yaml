@@ -1,0 +1,5 @@
+defaults:
+  model: pvtv2_b2
+  augmentation: a2
+task: coordinates
+image_size: 336
