@@ -1,0 +1,5 @@
+defaults:
+  model: convnext_t
+  augmentation: a2
+task: coordinates
+image_size: 336
