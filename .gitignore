@@ -36,3 +36,6 @@ lightning_logs/
 .vscode/
 .idea/
 .DS_Store
+
+# Local notes
+/docs/
