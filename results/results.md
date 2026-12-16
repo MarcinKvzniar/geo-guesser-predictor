@@ -1,0 +1,92 @@
+# Results
+
+Dev: one run on `tune_val` after epoch 10.
+
+CV: mean +/- std over 10 runs. Macro-F1 to 3 decimals, median error in km.
+
+## Development
+
+### Stage 1: augmentation (336 px, Macro-F1)
+
+| Encoder | A0 | A1 | A2 |
+|---|---:|---:|---:|
+| EfficientNetV2-S | 0.432 | 0.482 | 0.506 |
+| DeiT3-S | 0.425 | 0.476 | 0.491 |
+
+### Stage 2: screening (country-only, A2, Macro-F1 / median km)
+
+| Encoder | Family | 224 px | 336 px | 448 px |
+|---|---|---:|---:|---:|
+| EfficientNetV2-S | CNN | 0.440 / 558 | 0.506 / 428 | 0.531 / 398 |
+| ResNet50 | CNN | 0.403 / 627 | 0.456 / 517 | 0.469 / 487 |
+| ConvNeXt-T | CNN | 0.496 / 446 | 0.533 / 400 | 0.557 / 380 |
+| Swin-T | Transformer | 0.479 / 486 | 0.506 / 433 | 0.525 / 405 |
+| PVTv2-B2 | Transformer | 0.485 / 463 | 0.518 / 419 | 0.537 / 397 |
+| DeiT3-S | Transformer | 0.469 / 496 | 0.491 / 459 | 0.504 / 426 |
+
+Selected: CNN = ConvNeXt-T, Transformer = PVTv2-B2, multi-task encoder = ConvNeXt-T.
+
+### ResNet50 learning rate (336 px)
+
+| LR | Macro-F1 | Median km | Train accuracy |
+|---|---:|---:|---:|
+| 1e-4 | 0.456 | 517 | 0.677 |
+| 3e-4 | | | |
+
+### Lambda (336 px, Macro-F1 / median km)
+
+| Variant | ConvNeXt-T | PVTv2-B2 |
+|---|---:|---:|
+| country-only | 0.533 / 400 | 0.518 / 419 |
+| coordinates-only | | 0.362 / 555 |
+| lambda 0.1 | | 0.518 / 636 |
+| lambda 0.3 | | 0.522 / 587 |
+| lambda 1 | | 0.522 / 552 |
+| lambda 3 | | 0.512 / 539 |
+
+Selected lambda:
+
+## Cross-validation
+
+### RQ2: encoders (country-only, 336 px)
+
+| Encoder | Family | Macro-F1 | Median km | GPU |
+|---|---|---:|---:|---|
+| EfficientNetV2-S | CNN | | | |
+| ResNet50 | CNN | | | |
+| ConvNeXt-T | CNN | | | |
+| Swin-T | Transformer | | | |
+| PVTv2-B2 | Transformer | | | |
+| DeiT3-S | Transformer | | | |
+
+Tests:
+
+### RQ1: tasks (ConvNeXt-T, 336 px)
+
+| Variant | Macro-F1 | Median km |
+|---|---:|---:|
+| country-only | | |
+| coordinates-only | | |
+| multi-task | | |
+
+Tests:
+
+### RQ3: resolution
+
+| Model | Size | Macro-F1 | Median km | Train img/s | Peak GPU GB |
+|---|---|---:|---:|---:|---:|
+| ConvNeXt-T country-only | 224 | | | | |
+| | 336 | | | | |
+| | 448 | | | | |
+| PVTv2-B2 country-only | 224 | | | | |
+| | 336 | | | | |
+| | 448 | | | | |
+| ConvNeXt-T multi-task | 224 | | | | |
+| | 336 | | | | |
+| | 448 | | | | |
+
+Tests:
+
+### RQ4: errors
+
+-
