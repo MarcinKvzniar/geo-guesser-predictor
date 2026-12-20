@@ -31,20 +31,21 @@ Selected: CNN = ConvNeXt-T, Transformer = PVTv2-B2, multi-task encoder = ConvNeX
 | LR | Macro-F1 | Median km | Train accuracy |
 |---|---:|---:|---:|
 | 1e-4 | 0.456 | 517 | 0.677 |
-| 3e-4 | | | |
+| 3e-4 | 0.506 | 432 | 0.878 |
 
 ### Lambda (336 px, Macro-F1 / median km)
 
 | Variant | ConvNeXt-T | PVTv2-B2 |
 |---|---:|---:|
 | country-only | 0.533 / 400 | 0.518 / 419 |
-| coordinates-only | | 0.362 / 555 |
-| lambda 0.1 | | 0.518 / 636 |
-| lambda 0.3 | | 0.522 / 587 |
-| lambda 1 | | 0.522 / 552 |
-| lambda 3 | | 0.512 / 539 |
+| coordinates-only | 0.300 / 610 | 0.362 / 555 |
+| lambda 0.1 | 0.531 / 599 | 0.518 / 636 |
+| lambda 0.3 | 0.535 / 572 | 0.522 / 587 |
+| lambda 1 | 0.524 / 547 | 0.522 / 552 |
+| lambda 3 | 0.508 / 549 | 0.512 / 539 |
 
-Selected lambda:
+Selected lambda: 1 (mean rank of Macro-F1 and median km, tie between 0.3 and 1 goes to 1).
+ResNet50 uses LR 3e-4 in CV.
 
 ## Cross-validation
 
@@ -56,7 +57,7 @@ Selected lambda:
 | ResNet50 | CNN | | | |
 | ConvNeXt-T | CNN | | | |
 | Swin-T | Transformer | | | |
-| PVTv2-B2 | Transformer | | | |
+| PVTv2-B2 | Transformer | 0.563 +/- 0.016 | 388 +/- 13 | RTX 5070 |
 | DeiT3-S | Transformer | | | |
 
 Tests:
@@ -78,9 +79,9 @@ Tests:
 | ConvNeXt-T country-only | 224 | | | | |
 | | 336 | | | | |
 | | 448 | | | | |
-| PVTv2-B2 country-only | 224 | | | | |
-| | 336 | | | | |
-| | 448 | | | | |
+| PVTv2-B2 country-only | 224 | 0.521 +/- 0.012 | 422 +/- 11 | 381 | 2.58 |
+| | 336 | 0.563 +/- 0.016 | 388 +/- 13 | 228 | 5.19 |
+| | 448 | 0.585 +/- 0.014 | 375 +/- 13 | 130 | 8.78 |
 | ConvNeXt-T multi-task | 224 | | | | |
 | | 336 | | | | |
 | | 448 | | | | |
