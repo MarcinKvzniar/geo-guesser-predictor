@@ -57,7 +57,7 @@ Selected lambda:
 | ConvNeXt-T | CNN | | | |
 | Swin-T | Transformer | | | |
 | PVTv2-B2 | Transformer | | | |
-| DeiT3-S | Transformer | | | |
+| DeiT3-S | Transformer | 0.534 +/- 0.016 | 407 +/- 11 | RTX 4060 Laptop |
 
 Tests:
 
