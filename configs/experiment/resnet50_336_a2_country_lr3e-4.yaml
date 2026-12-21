@@ -1,0 +1,5 @@
+defaults:
+  model: resnet50_lr3e-4
+  augmentation: a2
+task: country
+image_size: 336
