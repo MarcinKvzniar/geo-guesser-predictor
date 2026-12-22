@@ -31,7 +31,7 @@ Selected: CNN = ConvNeXt-T, Transformer = PVTv2-B2, multi-task encoder = ConvNeX
 | LR | Macro-F1 | Median km | Train accuracy |
 |---|---:|---:|---:|
 | 1e-4 | 0.456 | 517 | 0.677 |
-| 3e-4 | | | |
+| 3e-4 | 0.506 | 432 | 0.878 |
 
 ### Lambda (336 px, Macro-F1 / median km)
 
