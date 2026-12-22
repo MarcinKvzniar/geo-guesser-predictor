@@ -52,10 +52,10 @@ Selected lambda:
 
 | Encoder | Family | Macro-F1 | Median km | GPU |
 |---|---|---:|---:|---|
-| EfficientNetV2-S | CNN | | | |
-| ResNet50 | CNN | | | |
+| EfficientNetV2-S | CNN | 0.557 +/- 0.010 | 394 +/- 12 | RTX 4090 (vast.ai) |
+| ResNet50 (LR 3e-4) | CNN | 0.565 +/- 0.012 | 389 +/- 11 | RTX 4090 (vast.ai) |
 | ConvNeXt-T | CNN | | | |
-| Swin-T | Transformer | | | |
+| Swin-T | Transformer | 0.540 +/- 0.013 | 404 +/- 11 | RTX 4090 (vast.ai) |
 | PVTv2-B2 | Transformer | | | |
 | DeiT3-S | Transformer | 0.534 +/- 0.016 | 407 +/- 11 | RTX 4060 Laptop |
 
