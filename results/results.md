@@ -55,7 +55,7 @@ ResNet50 uses LR 3e-4 in CV.
 |---|---|---:|---:|---|
 | EfficientNetV2-S | CNN | | | |
 | ResNet50 | CNN | | | |
-| ConvNeXt-T | CNN | | | |
+| ConvNeXt-T | CNN | 0.570 +/- 0.010 | 382 +/- 10 | RTX 5070 |
 | Swin-T | Transformer | | | |
 | PVTv2-B2 | Transformer | 0.563 +/- 0.016 | 388 +/- 13 | RTX 5070 |
 | DeiT3-S | Transformer | | | |
@@ -66,9 +66,9 @@ Tests:
 
 | Variant | Macro-F1 | Median km |
 |---|---:|---:|
-| country-only | | |
-| coordinates-only | | |
-| multi-task | | |
+| country-only | 0.570 +/- 0.010 | 382 +/- 10 |
+| coordinates-only | 0.397 +/- 0.011 | 483 +/- 20 |
+| multi-task | 0.567 +/- 0.011 | 466 +/- 18 |
 
 Tests:
 
@@ -76,15 +76,15 @@ Tests:
 
 | Model | Size | Macro-F1 | Median km | Train img/s | Peak GPU GB |
 |---|---|---:|---:|---:|---:|
-| ConvNeXt-T country-only | 224 | | | | |
-| | 336 | | | | |
-| | 448 | | | | |
+| ConvNeXt-T country-only | 224 | 0.528 +/- 0.011 | 415 +/- 10 | 565 | 1.98 |
+| | 336 | 0.570 +/- 0.010 | 382 +/- 10 | 298 | 3.75 |
+| | 448 | 0.596 +/- 0.011 | 367 +/- 12 | 161 | 6.22 |
 | PVTv2-B2 country-only | 224 | 0.521 +/- 0.012 | 422 +/- 11 | 381 | 2.58 |
 | | 336 | 0.563 +/- 0.016 | 388 +/- 13 | 228 | 5.19 |
 | | 448 | 0.585 +/- 0.014 | 375 +/- 13 | 130 | 8.78 |
-| ConvNeXt-T multi-task | 224 | | | | |
-| | 336 | | | | |
-| | 448 | | | | |
+| ConvNeXt-T multi-task | 224 | 0.527 +/- 0.011 | 496 +/- 18 | 546 | 1.98 |
+| | 336 | 0.567 +/- 0.011 | 466 +/- 18 | 292 | 3.75 |
+| | 448 | 0.592 +/- 0.011 | 457 +/- 19 | 161 | 6.22 |
 
 Tests:
 
